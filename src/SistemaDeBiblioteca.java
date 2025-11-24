@@ -31,6 +31,10 @@ public class SistemaDeBiblioteca {
                     atualizarLivro();
                     break;
 
+                case 5:
+                    emprestarLivro();
+                    break;
+
                 case 0:
                     System.out.println("Saindo...");
                     return;
@@ -50,6 +54,7 @@ public class SistemaDeBiblioteca {
                 2 - Listar Livros
                 3 - Buscar Livro por Título
                 4 - Atualizar Livro
+                5 - Emprestar Livro
                 0 - Sair""");
     }
 
@@ -109,7 +114,7 @@ public class SistemaDeBiblioteca {
 
     private static void atualizarLivro() {
         listarLivros();
-        System.out.print("\nInforme qual livro da lista deseja atualizar: ");
+        System.out.print("\nInforme o número do livro da lista que deseja atualizar: ");
         int numLivro = scanner.nextInt();
         scanner.nextLine();
 
@@ -160,6 +165,35 @@ public class SistemaDeBiblioteca {
 
             default:
                 System.out.println("\nOpção inválida.");
+        }
+    }
+
+    private static void emprestarLivro() {
+        if (listaLivros.isEmpty()){
+            System.out.println("Não há livros cadastrados.");
+            return;
+        }
+
+        System.out.println("Livros disponíveis:");
+        listarLivros();
+
+        System.out.print("\nInforme o número do livro que deseja emprestar: ");
+        int numEmprestar = scanner.nextInt();
+        scanner.nextLine();
+
+        if (numEmprestar < 1 || numEmprestar > listaLivros.size()){
+            System.out.println("Número inválido.");
+            return;
+        }
+
+        Livro livroSelecionado = listaLivros.get(numEmprestar - 1);
+
+        if (livroSelecionado.getEmprestado()){
+            System.out.println("Este livro já está emprestado.");
+            return;
+        } else {
+            livroSelecionado.setEmprestado(true);
+            System.out.println("Livro emprestado com sucesso.");
         }
     }
 }
