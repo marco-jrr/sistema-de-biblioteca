@@ -35,6 +35,10 @@ public class SistemaDeBiblioteca {
                     emprestarLivro();
                     break;
 
+                case 6:
+                    devolverLivro();
+                    break;
+
                 case 0:
                     System.out.println("Saindo...");
                     return;
@@ -55,6 +59,7 @@ public class SistemaDeBiblioteca {
                 3 - Buscar Livro por Título
                 4 - Atualizar Livro
                 5 - Emprestar Livro
+                6 - Devolver Livro
                 0 - Sair""");
     }
 
@@ -194,6 +199,35 @@ public class SistemaDeBiblioteca {
         } else {
             livroSelecionado.setEmprestado(true);
             System.out.println("Livro emprestado com sucesso.");
+        }
+    }
+
+    private static void devolverLivro() {
+        if (listaLivros.isEmpty()){
+            System.out.println("Não há livros cadastrados.");
+            return;
+        }
+
+        System.out.println("Livros disponíveis:");
+        listarLivros();
+
+        System.out.print("\nInforme o número do livro que deseja devolver: ");
+        int numDevolver = scanner.nextInt();
+        scanner.nextLine();
+
+        if (numDevolver < 1 || numDevolver > listaLivros.size()){
+            System.out.println("Número inválido.");
+            return;
+        }
+
+        Livro livroSelecionado = listaLivros.get(numDevolver - 1);
+
+        if (livroSelecionado.getEmprestado()){
+            livroSelecionado.setEmprestado(false);
+            System.out.println("Livro devolvido com sucesso.");
+        } else {
+            System.out.println("O livro já está disponível.");
+            return;
         }
     }
 }
