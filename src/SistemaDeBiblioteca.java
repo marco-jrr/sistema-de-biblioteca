@@ -3,12 +3,13 @@ import java.util.List;
 import java.util.Scanner;
 
 public class SistemaDeBiblioteca {
-    private static Scanner scanner = new Scanner(System.in);
-    private static List<Livro> listaLivros = new ArrayList<>();
-    private static int opcao;
+    private List<Livro> listaLivros = new ArrayList<>();
 
-    public static void main(String[] args) {
-        while (true) {
+    public void iniciar() {
+        Scanner scanner = new Scanner(System.in);
+        int opcao;
+
+        do {
             exibirMenu();
             System.out.print("\nEscolha uma opção: ");
             opcao = scanner.nextInt();
@@ -16,7 +17,7 @@ public class SistemaDeBiblioteca {
 
             switch (opcao) {
                 case 1:
-                    cadastrarLivro();
+                    cadastrarLivro(scanner);
                     break;
 
                 case 2:
@@ -24,19 +25,19 @@ public class SistemaDeBiblioteca {
                     break;
 
                 case 3:
-                    buscarLivroPorTitulo();
+                    buscarLivroPorTitulo(scanner);
                     break;
 
                 case 4:
-                    atualizarLivro();
+                    atualizarLivro(scanner);
                     break;
 
                 case 5:
-                    emprestarLivro();
+                    emprestarLivro(scanner);
                     break;
 
                 case 6:
-                    devolverLivro();
+                    devolverLivro(scanner);
                     break;
 
                 case 0:
@@ -46,7 +47,8 @@ public class SistemaDeBiblioteca {
                 default:
                     System.out.println("Opção inválida.");
             }
-        }
+        } while (opcao != 0);
+        scanner.close();
     }
 
 
@@ -63,7 +65,7 @@ public class SistemaDeBiblioteca {
                 0 - Sair""");
     }
 
-    private static void cadastrarLivro() {
+    private void cadastrarLivro(Scanner scanner) {
         System.out.print("Informe o título do livro: ");
         String titulo = scanner.nextLine();
 
@@ -79,7 +81,7 @@ public class SistemaDeBiblioteca {
         System.out.println("Livro cadastrado com sucesso.");
     }
 
-    private static void listarLivros() {
+    private  void listarLivros() {
         int contLivro = 0;
 
         if (!listaLivros.isEmpty()) {
@@ -94,7 +96,7 @@ public class SistemaDeBiblioteca {
         }
     }
 
-    private static void buscarLivroPorTitulo() {
+    private void buscarLivroPorTitulo(Scanner scanner) {
         System.out.print("\nInforme o título do livro: ");
         String tituloFiltro = scanner.nextLine();
         int cont = 0;
@@ -117,7 +119,7 @@ public class SistemaDeBiblioteca {
         }
     }
 
-    private static void atualizarLivro() {
+    private void atualizarLivro(Scanner scanner) {
         listarLivros();
         System.out.print("\nInforme o número do livro da lista que deseja atualizar: ");
         int numLivro = scanner.nextInt();
@@ -173,7 +175,7 @@ public class SistemaDeBiblioteca {
         }
     }
 
-    private static void emprestarLivro() {
+    private void emprestarLivro(Scanner scanner) {
         if (listaLivros.isEmpty()){
             System.out.println("Não há livros cadastrados.");
             return;
@@ -202,7 +204,7 @@ public class SistemaDeBiblioteca {
         }
     }
 
-    private static void devolverLivro() {
+    private void devolverLivro(Scanner scanner) {
         if (listaLivros.isEmpty()){
             System.out.println("Não há livros cadastrados.");
             return;
